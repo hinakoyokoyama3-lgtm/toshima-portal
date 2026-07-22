@@ -750,50 +750,39 @@
         </div>
 
     </main>
-
-    <script src="script.js"></script>
-
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", function () {
-                navigator.serviceWorker.register("sw.js");
-            });
-        }
-    </script>
 <script>
-if ("Notification" in window) {
+window.demoNotification = async function () {
 
-  Notification.requestPermission();
-
-  window.demoNotification = function () {
-
-    if (Notification.permission === "granted") {
-
-      navigator.serviceWorker.getRegistration().then(registration => {
-
-        if (registration) {
-
-          registration.showNotification("🏮 豊島区地域ポータル", {
-            body: "今週土曜日に〇〇町会 夏祭りを開催します！",
-            icon: "icon-192.png",
-            badge: "icon-192.png"
-          });
-
-        } else {
-
-          new Notification("🏮 豊島区地域ポータル", {
-            body: "今週土曜日に〇〇町会 夏祭りを開催します！"
-          });
-
-        }
-
-      });
-
-    }
-
+  if (!("Notification" in window)) {
+    alert("この端末・ブラウザは通知に対応していません。");
+    return;
   }
 
-}
+  if (Notification.permission === "default") {
+    await Notification.requestPermission();
+  }
+
+  if (Notification.permission !== "granted") {
+    alert("通知が許可されていません。端末の設定から通知を許可してください。");
+    return;
+  }
+
+  const registration =
+    await navigator.serviceWorker.getRegistration();
+
+  if (registration) {
+    registration.showNotification("🏮 豊島区地域ポータル", {
+      body: "今週土曜日に池袋3丁目北町会の夏祭りを開催します！",
+      icon: "icon-192.png",
+      badge: "icon-192.png"
+    });
+  } else {
+    new Notification("🏮 豊島区地域ポータル", {
+      body: "今週土曜日に池袋3丁目北町会の夏祭りを開催します！",
+      icon: "icon-192.png"
+    });
+  }
+};
 </script>
 </body>
 
