@@ -765,7 +765,7 @@ if ("Notification" in window) {
 
   Notification.requestPermission();
 
-  window.function demoNotification() {
+  window.demoNotification = function () {
 
     if (Notification.permission === "granted") {
 
