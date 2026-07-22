@@ -739,7 +739,41 @@
             });
         }
     </script>
+<script>
+if ("Notification" in window) {
 
+  Notification.requestPermission();
+
+  function demoNotification() {
+
+    if (Notification.permission === "granted") {
+
+      navigator.serviceWorker.getRegistration().then(registration => {
+
+        if (registration) {
+
+          registration.showNotification("🏮 豊島区地域ポータル", {
+            body: "今週土曜日に〇〇町会 夏祭りを開催します！",
+            icon: "icon-192.png",
+            badge: "icon-192.png"
+          });
+
+        } else {
+
+          new Notification("🏮 豊島区地域ポータル", {
+            body: "今週土曜日に〇〇町会 夏祭りを開催します！"
+          });
+
+        }
+
+      });
+
+    }
+
+  }
+
+}
+</script>
 </body>
 
 </html>
