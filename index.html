@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#0b8f73"
+    >
+
+    <title>豊島区地域ポータル</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <link
+        rel="manifest"
+        href="manifest.json"
+    >
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- トップページ -->
+        <div id="homePage">
+
+            <div class="app-header">
+
+                <div>
+                    <p class="app-header-label">
+                        TOSHIMA CITY
+                    </p>
+
+                    <h1>
+                        豊島区地域ポータル
+                    </h1>
+                </div>
+
+                <button
+                    class="language-button"
+                    type="button"
+                    onclick="showEnglishMessage()"
+                >
+                    🌐 English
+                </button>
+
+            </div>
+
+            <div class="hero-area">
+
+                <div class="hero-icon">
+                    🏘️
+                </div>
+
+                <p class="hero-label">
+                    地域とつながる第一歩
+                </p>
+
+                <h2>
+                    あなたのまちの情報を<br>
+                    もっと身近に
+                </h2>
+
+                <p class="hero-description">
+                    住所から町会を探して、イベントや防災情報を確認できます。
+                    オンラインで加入申請することもできます。
+                </p>
+
+            </div>
+
+            <div class="home-menu">
+
+                <button
+                    class="menu-card main-menu-card"
+                    type="button"
+                    onclick="showSearchPage()"
+                >
+                    <span class="menu-icon">
+                        📍
+                    </span>
+
+                    <span class="menu-text">
+                        <strong>
+                            町会を探す
+                        </strong>
+
+                        <small>
+                            住所からあなたの町会を検索
+                        </small>
+                    </span>
+
+                    <span class="menu-arrow">
+                        ›
+                    </span>
+                </button>
+
+                <button
+                    class="menu-card"
+                    type="button"
+                    onclick="showEventPage()"
+                >
+                    <span class="menu-icon">
+                        📅
+                    </span>
+
+                    <span class="menu-text">
+                        <strong>
+                            イベント情報
+                        </strong>
+
+                        <small>
+                            地域の催しや交流会を確認
+                        </small>
+                    </span>
+
+                    <span class="menu-arrow">
+                        ›
+                    </span>
+                </button>
+
+                <button
+                    class="menu-card"
+                    type="button"
+                    onclick="showDisasterMessage()"
+                >
+                    <span class="menu-icon">
+                        🛡️
+                    </span>
+
+                    <span class="menu-text">
+                        <strong>
+                            防災・防犯情報
+                        </strong>
+
+                        <small>
+                            避難所や地域の安全情報
+                        </small>
+                    </span>
+
+                    <span class="menu-arrow">
+                        ›
+                    </span>
+                </button>
+
+                <button
+                    class="menu-card"
+                    type="button"
+                    onclick="showJoinPage()"
+                >
+                    <span class="menu-icon">
+                        🤝
+                    </span>
+
+                    <span class="menu-text">
+                        <strong>
+                            町会に加入する
+                        </strong>
+
+                        <small>
+                            オンラインで簡単に申請
+                        </small>
+                    </span>
+
+                    <span class="menu-arrow">
+                        ›
+                    </span>
+                </button>
+
+            </div>
+
+            <div class="home-notice">
+
+                <div class="notice-title">
+                    <span>
+                        📢
+                    </span>
+
+                    <strong>
+                        地域からのお知らせ
+                    </strong>
+                </div>
+
+                <p>
+                    池袋3丁目北町会の夏祭りを8月24日に開催します。
+                </p>
+
+            </div>
+
+            <p class="home-footer">
+                豊島区 × 地域コミュニティ
+            </p>
+
+        </div>
+
+
+        <!-- 住所検索ページ -->
+        <div
+            id="searchPage"
+            style="display: none;"
+        >
+
+            <h1>
+                📍 町会を探す
+            </h1>
+
+            <p class="page-description">
+                お住まいの住所を入力すると、加入できる町会を検索できます。
+            </p>
+
+            <label for="address">
+                住所
+            </label>
+
+            <input
+                type="text"
+                id="address"
+                placeholder="例：豊島区池袋3丁目"
+            >
+
+            <button
+                type="button"
+                onclick="searchTown()"
+            >
+                町会を検索する
+            </button>
+
+            <button
+                class="sub-button"
+                type="button"
+                onclick="showHomePage()"
+            >
+                トップページに戻る
+            </button>
+
+        </div>
+
+
+        <!-- 検索結果ページ -->
+        <div
+            id="resultPage"
+            style="display: none;"
+        >
+
+            <p class="result-label">
+                検索結果
+            </p>
+
+            <div class="town-card">
+
+                <div class="town-icon">
+                    🏮
+                </div>
+
+                <h1 id="resultTownName">
+                    池袋3丁目北町会
+                </h1>
+
+                <p
+                    class="town-description"
+                    id="resultTownDescription"
+                >
+                    地域の防災・防犯活動や、住民同士の交流イベントを行っています。
+                </p>
+
+                <div class="town-info">
+                    <span>
+                        町会費
+                    </span>
+
+                    <strong id="resultTownFee">
+                        月額200円
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="map-section">
+
+                <div class="map-title">
+
+                    <span>
+                        🗺️
+                    </span>
+
+                    <div>
+                        <strong>
+                            町会エリア
+                        </strong>
+
+                        <small>
+                            周辺地図を確認できます
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="map-container">
+
+                    <iframe
+                        id="mapFrame"
+                        title="町会エリアの地図"
+                        src="https://www.google.com/maps?q=東京都豊島区池袋3丁目&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+
+                </div>
+
+                <a
+                    id="mapLink"
+                    class="map-link"
+                    href="https://www.google.com/maps/search/?api=1&query=東京都豊島区池袋3丁目"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Googleマップで大きく見る →
+                </a>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="showTownPage()"
+            >
+                この町会を見る
+            </button>
+
+            <button
+                class="sub-button"
+                type="button"
+                onclick="showSearchPage()"
+            >
+                住所を検索し直す
+            </button>
+
+        </div>
+
+
+        <!-- 町会紹介ページ -->
+        <div
+            id="townPage"
+            style="display: none;"
+        >
+
+            <h1>
+                🏮
+                <span id="townPageName">
+                    池袋3丁目北町会
+                </span>
+            </h1>
+
+            <p
+                class="page-description"
+                id="townPageDescription"
+            >
+                地域の防災・防犯活動や清掃活動、
+                夏祭りなどのイベントを開催しています。
+            </p>
+
+            <div class="town-card">
+
+                <h2>
+                    町会に加入するとできること
+                </h2>
+
+                <ul class="benefit-list">
+
+                    <li>
+                        🛡️ 災害や避難所の情報を受け取れる
+                    </li>
+
+                    <li>
+                        📅 地域イベントの情報を確認できる
+                    </li>
+
+                    <li>
+                        🤝 地域の人とのつながりができる
+                    </li>
+
+                    <li>
+                        📱 回覧板やお知らせをオンラインで確認できる
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="showEventPage()"
+            >
+                イベントを見る
+            </button>
+
+            <button
+                type="button"
+                onclick="showJoinPage()"
+            >
+                この町会に加入する
+            </button>
+
+            <button
+                class="sub-button"
+                type="button"
+                onclick="showResultPage()"
+            >
+                検索結果に戻る
+            </button>
+
+        </div>
+
+
+        <!-- イベントページ -->
+        <div
+            id="eventPage"
+            style="display: none;"
+        >
+
+            <h1>
+                📅 地域イベント
+            </h1>
+
+            <p class="page-description">
+                <span id="eventTownName">
+                    池袋3丁目北町会
+                </span>
+                で開催予定のイベントです。
+            </p>
+
+            <div class="event-card">
+
+                <div class="event-date">
+
+                    <span>
+                        8月
+                    </span>
+
+                    <strong>
+                        24
+                    </strong>
+
+                </div>
+
+                <div class="event-content">
+
+                    <h2>
+                        夏祭り
+                    </h2>
+
+                    <p>
+                        17:00〜20:00
+                    </p>
+
+                    <p class="event-detail">
+                        地域の子どもから大人まで楽しめる夏祭りです。
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="event-card">
+
+                <div class="event-date">
+
+                    <span>
+                        9月
+                    </span>
+
+                    <strong>
+                        7
+                    </strong>
+
+                </div>
+
+                <div class="event-content">
+
+                    <h2>
+                        防災訓練
+                    </h2>
+
+                    <p>
+                        10:00〜12:00
+                    </p>
+
+                    <p class="event-detail">
+                        避難訓練や消火器の使い方を体験できます。
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="event-card">
+
+                <div class="event-date">
+
+                    <span>
+                        10月
+                    </span>
+
+                    <strong>
+                        12
+                    </strong>
+
+                </div>
+
+                <div class="event-content">
+
+                    <h2>
+                        多文化交流会
+                    </h2>
+
+                    <p>
+                        14:00〜16:00
+                    </p>
+
+                    <p class="event-detail">
+                        留学生や外国人住民も参加できる地域交流会です。
+                    </p>
+
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="showJoinPage()"
+            >
+                町会に加入する
+            </button>
+
+            <button
+                class="sub-button"
+                type="button"
+                onclick="showTownPage()"
+            >
+                町会紹介に戻る
+            </button>
+
+            <button
+                class="sub-button"
+                type="button"
+                onclick="showHomePage()"
+            >
+                トップページに戻る
+            </button>
+
+        </div>
+
+
+        <!-- 加入申請ページ -->
+        <div
+            id="joinPage"
+            style="display: none;"
+        >
+
+            <h1>
+                🤝 町会加入申請
+            </h1>
+
+            <p class="page-description">
+                <span id="joinTownName">
+                    池袋3丁目北町会
+                </span>
+                への加入申請
+            </p>
+
+            <label for="name">
+                お名前
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="例：豊島 花子"
+            >
+
+            <label for="email">
+                メールアドレス
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="例：toshima@example.com"
+            >
+
+            <label for="age">
+                年代
+            </label>
+
+            <select id="age">
+
+                <option value="">
+                    選択してください
+                </option>
+
+                <option value="10">
+                    10代
+                </option>
+
+                <option value="20">
+                    20代
+                </option>
+
+                <option value="30">
+                    30代
+                </option>
+
+                <option value="40">
+                    40代
+                </option>
+
+                <option value="50">
+                    50代
+                </option>
+
+                <option value="60">
+                    60代以上
+                </option>
+
+            </select>
+
+            <label for="residentType">
+                居住者区分
+            </label>
+
+            <select id="residentType">
+
+                <option value="">
+                    選択してください
+                </option>
+
+                <option value="student">
+                    学生
+                </option>
+
+                <option value="worker">
+                    社会人
+                </option>
+
+                <option value="international">
+                    留学生
+                </option>
+
+                <option value="other">
+                    その他
+                </option>
+
+            </select>
+
+            <button
+                type="button"
+                onclick="completeJoin()"
+            >
+                加入申請を送信する
+            </button>
+
+            <button
+                class="sub-button"
+                type="button"
+                onclick="showTownPage()"
+            >
+                町会紹介に戻る
+            </button>
+
+            <button
+                class="sub-button"
+                type="button"
+                onclick="showHomePage()"
+            >
+                トップページに戻る
+            </button>
+
+        </div>
+
+
+        <!-- 加入完了ページ -->
+        <div
+            id="completePage"
+            style="display: none;"
+        >
+
+            <div class="town-card">
+
+                <div class="town-icon">
+                    🎉
+                </div>
+
+                <h1>
+                    加入申請完了
+                </h1>
+
+                <p>
+                    ありがとうございます！
+                </p>
+
+                <p>
+                    <span id="completeTownName">
+                        池袋3丁目北町会
+                    </span>
+                    への加入申請を受け付けました。
+                </p>
+
+                <p>
+                    町会からの案内を、入力いただいたメールアドレスへお送りします。
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="showHomePage()"
+            >
+                トップページに戻る
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("sw.js");
+            });
+        }
+    </script>
+
+</body>
+
+</html>
